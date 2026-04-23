@@ -1,0 +1,41 @@
+{
+	"name": "backend",
+	"version": "1.0.0",
+	"description": "",
+	"license": "ISC",
+	"author": "Srilatha Danalakota",
+	"type": "module",
+	"main": "index.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"build": "tsc",
+		"start": "node --no-warnings -r dotenv/config dist/index.js",
+		"dev": "tsc-watch --onSuccess \"node --no-warnings -r dotenv/config dist/index.js\"",
+		"migration:create": "npx typeorm migration:create src/migrations/migration",
+		"migration:generate": "npx typeorm-ts-node-esm migration:generate -d src/config/dataSource.ts src/migrations/migration",
+		"migration:run": "npx typeorm-ts-node-esm migration:run -d src/config/dataSource.ts",
+		"migration:revert": "npx typeorm-ts-node-esm migration:revert -d src/config/dataSource.ts"
+	},
+	"dependencies": {
+		"@packages/definitions": "workspace:*",
+		"@packages/logger": "workspace:*",
+		"cookie-parser": "^1.4.7",
+		"cors": "^2.8.6",
+		"express": "^5.2.1",
+		"ioredis": "^5.10.1",
+		"morgan": "^1.10.1",
+		"pg": "^8.20.0",
+		"ts-node": "^10.9.2",
+		"typeorm": "^0.3.28"
+	},
+	"devDependencies": {
+		"@types/cookie-parser": "^1.4.10",
+		"@types/cors": "^2.8.19",
+		"@types/express": "^5.0.6",
+		"@types/morgan": "^1.9.10",
+		"@types/node": "^25.6.0",
+		"dotenv": "^17.4.2",
+		"tsc-watch": "^7.2.0",
+		"typescript": "^6.0.2"
+	}
+}
