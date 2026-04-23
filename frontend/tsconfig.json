@@ -1,0 +1,32 @@
+{
+	"include": ["**/*.ts", "**/*.tsx", "../packages/*/src/**/*"],
+	"compilerOptions": {
+		"target": "ES2022",
+		"jsx": "react-jsx",
+		"module": "ESNext",
+		"paths": {
+			"#/*": ["./src/*"],
+			"@/*": ["./src/*"],
+			"@packages/definitions": ["../packages/definitions/src"],
+			"@packages/definitions/*": ["../packages/definitions/src/*"],
+			"@packages/logger": ["../packages/logger/src"],
+			"@packages/logger/*": ["../packages/logger/src/*"]
+		},
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"types": ["vite/client", "@welldone-software/why-did-you-render"],
+
+		/* Bundler mode */
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"verbatimModuleSyntax": true,
+		"noEmit": true,
+
+		/* Linting */
+		"skipLibCheck": true,
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedSideEffectImports": true
+	}
+}
