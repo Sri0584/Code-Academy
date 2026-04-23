@@ -1,12 +1,18 @@
 import { Logger } from "@packages/logger";
-import Redis from "ioredis";
+import { Redis } from "ioredis";
 
-const redis = new Redis();
-
+const redis = new Redis({
+	host: "127.0.0.1",
+	port: 6380,
+});
+redis
+	.ping()
+	.then(console.log) // should print: PONG
+	.catch(console.error);
 redis.on("ready", () => {
 	Logger.success("Redis connection successful and ready to use!");
 });
-redis.on("error", (err) => {
+redis.on("error", (err: Error) => {
 	Logger.error("Redis connection error:", err);
 });
 

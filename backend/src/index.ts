@@ -1,10 +1,10 @@
 import { Logger } from "@packages/logger";
 import express from "express";
-import { initializedDatabase } from "./config/dataSource";
-import redis, { CACHE_TIMES, generateCacheKey } from "./config/redisClient";
+import { initializedDatabase } from "./config/dataSource.js";
+import redis, { CACHE_TIMES, generateCacheKey } from "./config/redisClient.js";
 import cookieParser from "cookie-parser";
 import morgan from "morgan";
-import { corsConfig } from "./cors";
+import { corsConfig } from "./cors.js";
 
 class Server {
 	public app: express.Application;
